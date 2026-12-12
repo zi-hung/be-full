@@ -17,7 +17,7 @@ class GameClock:
 
     @property
     def is_daytime(self):
-        return self.second < DAY_LENGTH
+        return self.second < DAYTIME_LENGTH
     
     def update(self, dt):
         self.t += dt
