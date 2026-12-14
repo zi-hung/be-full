@@ -1,4 +1,5 @@
 from config import HUNGER_LOSS_PER_MINUTE, HP_LOSS_PER_SECOND_ZERO_SATIETY
+from utils import clamp
 
 class Player:
     def __init__(self, hp, atk, satiety):
@@ -14,7 +15,7 @@ class Player:
 
     @hp.setter
     def hp(self, value):
-        self._hp = Player.clamp(value, 0, self.max_hp)
+        self._hp = clamp(value, 0, self.max_hp)
 
     @property
     def satiety(self):
@@ -22,7 +23,7 @@ class Player:
 
     @satiety.setter
     def satiety(self, value):
-        self._satiety = Player.clamp(value, 0, self.max_satiety)
+        self._satiety = clamp(value, 0, self.max_satiety)
 
     def __str__(self):
         return f"饱食度 {self._satiety:.0f}/{self.max_satiety:.0f} | 生命值 {self._hp:.0f}/{self.max_hp:.0f}"
@@ -35,9 +36,8 @@ class Player:
     def is_alive(self):
         return self._hp > 0
 
-    @staticmethod
-    def clamp(value, low, high):
-        return max(low, min(high, value))
+
+
 
 
 
